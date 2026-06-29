@@ -12,7 +12,7 @@ st.sidebar.header("Upload Dataset")
 uploaded_file = st.sidebar.file_uploader("Upload 'brfss_2020_2024_pooled_eda.parquet'", type=["parquet"])
 
 if not uploaded_file:
-    st.info("👈 Please upload the Parquet dataset in the sidebar.")
+    st.info(" Please upload the Parquet dataset in the sidebar.")
     st.stop()
 
 df = pd.read_parquet(uploaded_file)
@@ -25,7 +25,7 @@ for col in binary_cols:
 if '_AGEG5YR' in df.columns:
     df = df[df['_AGEG5YR'] != 14]
 
-st.header("🩸 Cardiovascular Risk")
+st.header(" Cardiovascular Risk")
 col1, col2 = st.columns(2)
 
 with col1:
@@ -80,7 +80,7 @@ with col4:
 
 st.divider()
 
-st.header("🫁 Chronic Risks & 🧠 Feature Strength")
+st.header(" Chronic Risks &  Feature Strength")
 col5, col6 = st.columns(2)
 
 with col5:
