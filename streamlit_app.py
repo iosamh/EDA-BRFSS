@@ -15,7 +15,6 @@ if not uploaded_file:
     st.info(" Please upload the Parquet dataset in the sidebar.")
     st.stop()
 
-df = pd.read_parquet(uploaded_file)
 with st.spinner():
     df = process_data(uploaded_file)
 
@@ -29,25 +28,6 @@ if '_AGEG5YR' in df.columns:
 
 st.header(" Cardiovascular Risk")
 col1, col2 = st.columns(2)
-
-@st.cache_data
-def process_data(file):
-    needed_cols = [
-        'CVDINFR4', 'EXERANY2', 'ASTHMA3', '_AGEG5YR', 
-        '_EDUCAG', 'EVER_SMOKED', 'GOOD_HEALTH', '_BMI5', 'HAS_DIABETES'
-    ]
-    
-    df = pd.read_parquet(file, columns=needed_cols)
-    
-    binary_cols = ['CVDINFR4', 'EXERANY2', 'ASTHMA3']
-    for col in binary_cols:
-        if col in df.columns:
-            df[col] = df[col].replace({2: 0})
-            
-    if '_AGEG5YR' in df.columns:
-        df = df[df['_AGEG5YR'] != 14]
-        
-    return df
 
 
 with col1:
