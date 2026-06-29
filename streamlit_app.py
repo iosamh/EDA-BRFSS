@@ -15,8 +15,6 @@ if not uploaded_file:
     st.info(" Please upload the Parquet dataset in the sidebar.")
     st.stop()
 
-with st.spinner():
-    df = process_data(uploaded_file)
 
 binary_cols = ['CVDINFR4', 'EXERANY2', 'ASTHMA3']
 for col in binary_cols:
